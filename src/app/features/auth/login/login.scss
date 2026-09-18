@@ -1,0 +1,234 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.login-page {
+  display: flex;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+// ---- Left panel: centered form ---------------------------------------------------------------
+
+.login-page__form-panel {
+  flex: 1 1 55%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 360px;
+}
+
+.login-card__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #6366f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  margin-bottom: 24px;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.login-card__title {
+  margin: 0 0 4px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.login-card__subtitle {
+  margin: 0 0 32px;
+  font-size: 14px;
+  color: #64748b;
+}
+
+// ---- Form fields --------------------------------------------------------------------------
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.field__input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #e2e4f3;
+  background: #f8f9fd;
+  color: #0f172a;
+  font-size: 14px;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+
+  &:hover {
+    background: #ffffff;
+  }
+
+  &:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #6366f1;
+  }
+}
+
+.field__input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .field__input {
+    padding-right: 44px;
+  }
+}
+
+.field__suffix-button {
+  position: absolute;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+
+  &:hover {
+    background: #eef0f8;
+  }
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.field__error {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: #dc2626;
+}
+
+.login-form__error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  font-size: 13px;
+  color: #b91c1c;
+}
+
+// ---- Submit button -------------------------------------------------------------------------
+
+.login-form__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  height: 46px;
+  border: none;
+  border-radius: 10px;
+  background: #6366f1;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -6px #a5abf0;
+  transition: filter 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.05);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.75;
+    box-shadow: none;
+  }
+}
+
+// ---- Right panel: brand gradient panel ------------------------------------------------------
+
+.login-page__brand-panel {
+  flex: 1 1 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: linear-gradient(160deg, #eef1fd 0%, #f7f8fe 100%);
+  padding: 48px;
+  text-align: center;
+}
+
+.brand-panel__icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+  background: #6366f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 16px 32px -12px #a5abf0;
+
+  mat-icon {
+    font-size: 44px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.brand-panel__message {
+  max-width: 280px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #312e81;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .login-page__brand-panel {
+    display: none;
+  }
+
+  .login-page__form-panel {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,78 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin defines the CSS variables Angular Material components read for styling
+// (Material 3 design tokens). We start from the built-in violet palette purely to get sensible
+// derived tokens (state layers, elevation, typography scale) - the actual brand colors, borders
+// and corner radius are overridden below with our own values, so this is a genuinely custom
+// theme rather than one of the Azure/Rose presets.
+// Learn more at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+$brand-font-stack: (
+  -apple-system,
+  'Inter',
+  system-ui,
+  sans-serif,
+);
+
+html {
+  height: 100%;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$violet-palette,
+      ),
+      typography: (
+        plain-family: $brand-font-stack,
+        brand-family: $brand-font-stack,
+      ),
+      density: 0,
+    )
+  );
+
+  // ---- Brand color overrides: indigo primary, slate text, white surface, thin borders ----
+  --mat-sys-primary: #6366f1;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #e0e2fc;
+  --mat-sys-on-primary-container: #312e81;
+  --mat-sys-inverse-primary: #6366f1;
+
+  --mat-sys-surface: #ffffff;
+  --mat-sys-surface-container: #ffffff;
+  --mat-sys-surface-container-low: #ffffff;
+  --mat-sys-surface-container-high: #f8f9fd;
+  --mat-sys-on-surface: #0f172a;
+  --mat-sys-on-surface-variant: #64748b;
+
+  // Thin, light borders instead of Material's heavier default outline / elevation shadows.
+  --mat-sys-outline: #eef0f8;
+  --mat-sys-outline-variant: #eef0f8;
+
+  // 8-10px corners on buttons/inputs/cards instead of classic Material's 4px squares (or M3's
+  // full-pill default on filled buttons).
+  --mat-sys-corner-extra-small: 8px;
+  --mat-sys-corner-small: 8px;
+  --mat-sys-corner-medium: 10px;
+  --mat-sys-corner-large: 10px;
+  --mat-sys-corner-full: 10px;
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+/* You can add global styles to this file, and also import other style files */

@@ -1,0 +1,31 @@
+.placeholder {
+  max-width: 480px;
+  margin: 80px auto;
+  padding: 0 24px;
+  text-align: center;
+  font-family: -apple-system, 'Inter', system-ui, sans-serif;
+
+  h1 {
+    color: #0f172a;
+    font-size: 22px;
+  }
+
+  p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  button {
+    margin-top: 16px;
+    height: 40px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 10px;
+    background: #6366f1;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px -6px #a5abf0;
+  }
+}
