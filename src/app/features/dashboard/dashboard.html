@@ -1,5 +1,74 @@
-<div class="placeholder">
-  <h1>Sesión iniciada correctamente</h1>
-  <p>Este es un placeholder. El dashboard real (sidebar, cabecera con la clínica, métricas y próximas citas) se construye en el siguiente paso.</p>
-  <button type="button" (click)="logout()">Cerrar sesión</button>
+<div class="dashboard">
+  <section class="stats-row">
+    <div class="stat">
+      <p class="stat__value">{{ appointmentsToday() }}</p>
+      <p class="stat__label">Citas hoy</p>
+    </div>
+
+    <div class="stat">
+      <p class="stat__value">{{ confirmedToday() }}</p>
+      <p class="stat__label">Confirmadas</p>
+    </div>
+
+    <div class="stat">
+      <p class="stat__value">{{ cancelledToday() }}</p>
+      <p class="stat__label">Canceladas</p>
+    </div>
+
+    <div class="stat">
+      <p class="stat__value">{{ newPatientsToday() }}</p>
+      <p class="stat__label">Pacientes nuevos</p>
+    </div>
+  </section>
+
+  <section class="upcoming">
+    <div class="upcoming__header">
+      <h2 class="upcoming__title">Próximas citas</h2>
+      <button class="btn-primary" type="button" disabled title="Próximamente">
+        <mat-icon>add</mat-icon>
+        Nueva cita
+      </button>
+    </div>
+
+    @if (loading()) {
+      <p class="upcoming__empty">Cargando agenda...</p>
+    } @else if (upcomingAppointments().length === 0) {
+      <p class="upcoming__empty">No hay más citas programadas para hoy.</p>
+    } @else {
+      <div class="appointments-table__wrapper">
+        <table class="appointments-table">
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Paciente</th>
+              <th>Doctor</th>
+              <th>Motivo</th>
+              <th>Estado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of upcomingAppointments(); track row.id) {
+              <tr>
+                <td class="appointments-table__time">{{ row.time }}</td>
+                <td>{{ row.patientName }}</td>
+                <td>{{ row.doctorName }}</td>
+                <td class="appointments-table__reason">{{ row.reason }}</td>
+                <td>
+                  <span class="status-dot" [class]="'status-dot--' + row.status.toLowerCase()">
+                    {{ statusLabel(row.status) }}
+                  </span>
+                </td>
+                <td class="appointments-table__actions">
+                  <button class="row-menu" type="button" disabled aria-hidden="true">
+                    <mat-icon>more_horiz</mat-icon>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
 </div>

@@ -1,0 +1,43 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <div class="sidebar__brand-icon">
+        <mat-icon>local_hospital</mat-icon>
+      </div>
+      <span class="sidebar__brand-name">DentalSaaS</span>
+    </div>
+
+    <nav class="sidebar__nav">
+      @for (item of navItems; track item.path) {
+        <a
+          class="sidebar__nav-item"
+          [routerLink]="item.path"
+          routerLinkActive="sidebar__nav-item--active"
+        >
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <button class="sidebar__logout" type="button" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Cerrar sesión</span>
+    </button>
+  </aside>
+
+  <div class="app-shell__main">
+    <header class="topbar">
+      <h1 class="topbar__title">{{ pageTitle() }}</h1>
+
+      <div class="topbar__user">
+        <span class="topbar__user-info">{{ clinicName }} · {{ roleLabel }}</span>
+        <div class="topbar__avatar">{{ avatarInitials }}</div>
+      </div>
+    </header>
+
+    <main class="app-shell__content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

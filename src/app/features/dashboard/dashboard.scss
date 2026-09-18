@@ -1,31 +1,209 @@
-.placeholder {
-  max-width: 480px;
-  margin: 80px auto;
-  padding: 0 24px;
+:host {
+  display: block;
+}
+
+.dashboard {
+  max-width: 1100px;
+}
+
+// ---- Stats row (plain, no cards) ----------------------------------------------------------------
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  padding-bottom: 28px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #eef0f8;
+}
+
+.stat__value {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.stat__label {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+// ---- Upcoming appointments -------------------------------------------------------------------
+
+.upcoming__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.upcoming__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 8px;
+  background: #6366f1;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.05);
+  }
+}
+
+.upcoming__empty {
+  margin: 0;
+  padding: 32px 20px;
   text-align: center;
-  font-family: -apple-system, 'Inter', system-ui, sans-serif;
+  background: #ffffff;
+  border: 1px solid #eef0f8;
+  border-radius: 12px;
+  color: #64748b;
+  font-size: 14px;
+}
 
-  h1 {
-    color: #0f172a;
-    font-size: 22px;
+.appointments-table__wrapper {
+  background: #ffffff;
+  border: 1px solid #eef0f8;
+  border-radius: 12px;
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 12px 18px;
+    text-align: left;
+    white-space: nowrap;
   }
 
-  p {
-    color: #64748b;
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  button {
-    margin-top: 16px;
-    height: 40px;
-    padding: 0 20px;
-    border: none;
-    border-radius: 10px;
-    background: #6366f1;
-    color: #ffffff;
+  th {
+    font-size: 12px;
     font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 8px 20px -6px #a5abf0;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #64748b;
+    background: #f8f9fd;
+    border-bottom: 1px solid #eef0f8;
+  }
+
+  td {
+    font-size: 14px;
+    color: #0f172a;
+    border-bottom: 1px solid #eef0f8;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover td {
+    background: #f8f9fd;
+  }
+}
+
+.appointments-table__time {
+  font-weight: 700;
+}
+
+.appointments-table__reason {
+  color: #64748b;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.appointments-table__actions {
+  width: 1%;
+}
+
+.row-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: default;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+// ---- Status dots ---------------------------------------------------------------------------------
+
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  &--scheduled {
+    color: #d97706;
+  }
+
+  &--confirmed {
+    color: #16a34a;
+  }
+
+  &--completed {
+    color: #4338ca;
+  }
+
+  &--cancelled {
+    color: #dc2626;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-row {
+    gap: 28px;
   }
 }
