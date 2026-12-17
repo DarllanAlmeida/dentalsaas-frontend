@@ -16,7 +16,19 @@ Aplicación web en **Angular** para clínicas dentales: landing comercial y pane
 - **Lista de espera**: pacientes que quieren un hueco antes.
 - **Solicitudes de demo**: solo para administradores (protegida con *guard* y oculta en el menú).
 
-<!-- Añade aquí capturas: ![Dashboard](docs/dashboard.png) -->
+## 📸 Capturas
+
+**Landing**
+![Landing](docs/landing.png)
+
+**Agenda del día**
+![Agenda](docs/dashboard.png)
+
+**Nueva cita con huecos libres**
+![Nueva cita](docs/nueva-cita.png)
+
+**Pacientes**
+![Pacientes](docs/pacientes.png)
 
 ## 🛠️ Tecnologías
 
