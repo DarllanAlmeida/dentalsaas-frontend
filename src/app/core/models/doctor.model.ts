@@ -6,3 +6,10 @@ export interface Doctor {
   active: boolean;
   specialtyId: number | null;
 }
+
+export interface CreateDoctorRequest {
+  name: string;
+  lastName: string;
+  email: string;
+  specialtyId: number;
+}

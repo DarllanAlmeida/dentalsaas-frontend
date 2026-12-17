@@ -35,19 +35,22 @@ export class MainLayout {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
-  readonly navItems: NavItem[] = [
-    { label: 'Agenda', icon: 'calendar_today', path: '/dashboard' },
-    { label: 'Pacientes', icon: 'group', path: '/pacientes' },
-    { label: 'Doctores', icon: 'medical_services', path: '/doctores' },
-    { label: 'Especialidades', icon: 'local_hospital', path: '/especialidades' },
-  ];
-
   readonly pageTitle = signal('');
   readonly clinicName = this.authService.getClinicName() ?? '';
 
   private readonly currentUser = this.authService.getCurrentUser();
   readonly roleLabel = this.currentUser ? (ROLE_LABELS[this.currentUser.role] ?? this.currentUser.role) : '';
   readonly avatarInitials = this.currentUser ? this.currentUser.email.slice(0, 2).toUpperCase() : '';
+
+  readonly navItems: NavItem[] = [
+    { label: 'Agenda', icon: 'calendar_today', path: '/dashboard' },
+    { label: 'Pacientes', icon: 'group', path: '/pacientes' },
+    { label: 'Doctores', icon: 'medical_services', path: '/doctores' },
+    { label: 'Especialidades', icon: 'local_hospital', path: '/especialidades' },
+    ...(this.currentUser?.role === 'ADMIN'
+      ? [{ label: 'Solicitudes demo', icon: 'contact_mail', path: '/solicitudes-demo' }]
+      : []),
+  ];
 
   constructor() {
     this.updatePageTitle();

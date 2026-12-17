@@ -1,0 +1,154 @@
+<div class="new-appointment">
+  @if (loading()) {
+    <p class="new-appointment__empty">Cargando datos...</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submitAppointment()" novalidate>
+      <div class="form-card">
+        <div class="form-grid">
+          <div class="field">
+            <label class="field__label" for="patientId">Paciente</label>
+            <select id="patientId" class="field__input" formControlName="patientId">
+              <option value="" disabled>Selecciona un paciente</option>
+              @for (patient of patients(); track patient.id) {
+                <option [value]="patient.id">{{ patient.name }} {{ patient.lastName }}</option>
+              }
+            </select>
+            @if (form.controls.patientId.touched && form.controls.patientId.invalid) {
+              <p class="field__error">El paciente es obligatorio.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="doctorId">Doctor</label>
+            <select
+              id="doctorId"
+              class="field__input"
+              formControlName="doctorId"
+              (change)="onDoctorOrDateChange()"
+            >
+              <option value="" disabled>Selecciona un doctor</option>
+              @for (doctor of doctors(); track doctor.id) {
+                <option [value]="doctor.id">Dr. {{ doctor.name }} {{ doctor.lastName }}</option>
+              }
+            </select>
+            @if (form.controls.doctorId.touched && form.controls.doctorId.invalid) {
+              <p class="field__error">El doctor es obligatorio.</p>
+            }
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="date">Fecha</label>
+            <input
+              id="date"
+              class="field__input"
+              type="date"
+              formControlName="date"
+              (change)="onDoctorOrDateChange()"
+            />
+            @if (form.controls.date.touched && form.controls.date.invalid) {
+              <p class="field__error">La fecha es obligatoria.</p>
+            }
+          </div>
+
+          <div class="field field--span2">
+            <label class="field__label" for="reason">Motivo</label>
+            <input
+              id="reason"
+              class="field__input"
+              type="text"
+              formControlName="reason"
+              placeholder="Ej. Revisión, limpieza dental..."
+            />
+            @if (form.controls.reason.touched && form.controls.reason.invalid) {
+              <p class="field__error">El motivo es obligatorio.</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2 class="form-card__title">Disponibilidad</h2>
+
+        @if (!doctors().length) {
+          <p class="new-appointment__empty">
+            Todavía no hay doctores dados de alta. Crea uno primero en la sección Doctores.
+          </p>
+        } @else if (!form.controls.doctorId.value || !form.controls.date.value) {
+          <p class="new-appointment__empty">Selecciona un doctor y una fecha para ver la disponibilidad.</p>
+        } @else {
+          <div class="slot-grid">
+            @for (slot of slots(); track slot.time) {
+              <button
+                type="button"
+                class="slot"
+                [class.slot--available]="slot.available"
+                [class.slot--occupied]="slot.occupied"
+                [class.slot--past]="slot.past"
+                [class.slot--selected]="selectedSlot() === slot.time"
+                [disabled]="!slot.available"
+                (click)="selectSlot(slot)"
+              >
+                {{ slot.time }}
+              </button>
+            }
+          </div>
+
+          <div class="slot-legend">
+            <span class="slot-legend__item"><i class="slot-legend__dot slot-legend__dot--available"></i>Libre</span>
+            <span class="slot-legend__item"><i class="slot-legend__dot slot-legend__dot--occupied"></i>Ocupado</span>
+            <span class="slot-legend__item"><i class="slot-legend__dot slot-legend__dot--selected"></i>Seleccionado</span>
+          </div>
+
+          @if (!hasAvailableSlots()) {
+            <p class="new-appointment__warning">
+              No quedan huecos libres con este doctor ese día. Puedes añadir al paciente a la lista de espera.
+            </p>
+          }
+        }
+
+        @if (appointmentError()) {
+          <p class="new-appointment__error" role="alert">{{ appointmentError() }}</p>
+        }
+
+        <button class="btn-primary" type="submit" [disabled]="creatingAppointment() || !selectedSlot()">
+          @if (creatingAppointment()) {
+            <mat-spinner diameter="18" strokeWidth="3" color="primary" />
+          } @else {
+            <mat-icon>event_available</mat-icon>
+            Crear cita
+          }
+        </button>
+      </div>
+    </form>
+
+    <div class="form-card form-card--waitlist">
+      <h2 class="form-card__title">¿No encuentras un hueco que encaje?</h2>
+      <p class="form-card__subtitle">
+        Añade al paciente a la lista de espera para este doctor y fecha preferida. Te avisaremos aquí
+        cuando quede un hueco libre.
+      </p>
+
+      @if (waitlistError()) {
+        <p class="new-appointment__error" role="alert">{{ waitlistError() }}</p>
+      }
+
+      @if (waitlistSuccess()) {
+        <p class="new-appointment__success" role="status">Paciente añadido a la lista de espera.</p>
+      }
+
+      <button
+        class="btn-secondary"
+        type="button"
+        [disabled]="creatingWaitlistEntry() || !canOfferWaitlist()"
+        (click)="submitWaitlist()"
+      >
+        @if (creatingWaitlistEntry()) {
+          <mat-spinner diameter="18" strokeWidth="3" color="primary" />
+        } @else {
+          <mat-icon>hourglass_top</mat-icon>
+          Añadir a lista de espera
+        }
+      </button>
+    </div>
+  }
+</div>

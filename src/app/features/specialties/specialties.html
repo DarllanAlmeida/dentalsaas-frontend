@@ -1,0 +1,92 @@
+<div class="specialties">
+  <div class="specialties__toolbar">
+    <div class="search-field">
+      <mat-icon>search</mat-icon>
+      <input
+        type="text"
+        placeholder="Buscar especialidad por nombre"
+        [value]="searchTerm()"
+        (input)="onSearchChange($any($event.target).value)"
+      />
+    </div>
+
+    <button class="btn-primary" type="button" (click)="openCreateModal()">
+      <mat-icon>add</mat-icon>
+      Nueva especialidad
+    </button>
+  </div>
+
+  @if (loading()) {
+    <p class="specialties__empty">Cargando especialidades...</p>
+  } @else if (filteredSpecialties().length === 0) {
+    <p class="specialties__empty">No se han encontrado especialidades.</p>
+  } @else {
+    <div class="specialties-table__wrapper">
+      <table class="specialties-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (specialty of filteredSpecialties(); track specialty.id) {
+            <tr>
+              <td class="specialties-table__name">{{ specialty.name }}</td>
+              <td class="specialties-table__muted">{{ specialty.description }}</td>
+              <td class="specialties-table__actions">
+                <button class="row-menu" type="button" disabled aria-hidden="true">
+                  <mat-icon>more_horiz</mat-icon>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@if (showCreateModal()) {
+  <div class="modal-backdrop" (click)="closeCreateModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <h2 class="modal-card__title">Nueva especialidad</h2>
+
+      <form [formGroup]="form" (ngSubmit)="submitCreate()" novalidate>
+        <div class="field">
+          <label class="field__label" for="name">Nombre</label>
+          <input id="name" class="field__input" type="text" formControlName="name" autocomplete="off" />
+          @if (form.controls.name.touched && form.controls.name.invalid) {
+            <p class="field__error">El nombre es obligatorio.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="description">Descripción</label>
+          <textarea
+            id="description"
+            class="field__input field__input--textarea"
+            formControlName="description"
+            rows="3"
+          ></textarea>
+        </div>
+
+        @if (createError()) {
+          <p class="modal-card__error" role="alert">{{ createError() }}</p>
+        }
+
+        <div class="modal-card__actions">
+          <button class="btn-secondary" type="button" (click)="closeCreateModal()">Cancelar</button>
+          <button class="btn-primary" type="submit" [disabled]="creating()">
+            @if (creating()) {
+              <mat-spinner diameter="18" strokeWidth="3" color="primary" />
+            } @else {
+              Crear especialidad
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

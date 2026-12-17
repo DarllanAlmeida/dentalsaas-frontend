@@ -1,0 +1,32 @@
+<div class="demo-requests">
+  @if (loading()) {
+    <p class="demo-requests__empty">Cargando solicitudes...</p>
+  } @else if (rows().length === 0) {
+    <p class="demo-requests__empty">Todavía no hay solicitudes de demo.</p>
+  } @else {
+    <div class="demo-requests-table__wrapper">
+      <table class="demo-requests-table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Clínica</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Fecha de solicitud</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.id) {
+            <tr>
+              <td class="demo-requests-table__name">{{ row.name }}</td>
+              <td>{{ row.clinicName }}</td>
+              <td class="demo-requests-table__muted">{{ row.email }}</td>
+              <td>{{ row.phone }}</td>
+              <td class="demo-requests-table__muted">{{ row.requestedAt }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

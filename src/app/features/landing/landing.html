@@ -1,0 +1,363 @@
+<div class="landing">
+  <!-- ---- Navbar ------------------------------------------------------------------------- -->
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a class="brand" href="#top">
+        <span class="brand__icon"><mat-icon>local_hospital</mat-icon></span>
+        <span class="brand__name">DentalSaaS</span>
+      </a>
+
+      <nav class="navbar__links">
+        <a href="#funcionalidades">Producto</a>
+        <a href="#diferenciador">Diferenciador</a>
+        <a href="#historial">Historial clínico</a>
+        <a href="#precios">Precios</a>
+        <a href="#demo">Contacto</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a class="link-button" routerLink="/login">Iniciar sesión</a>
+        <a class="btn-primary btn-primary--sm" href="#demo">Solicitar demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ---- Hero ----------------------------------------------------------------------- -->
+    <section class="hero">
+      <div class="hero__copy">
+        <span class="badge">Software para clínicas dentales</span>
+        <h1>Software de gestión para clínicas dentales</h1>
+        <p class="hero__subtitle">
+          DentalSaaS centraliza pacientes, citas, doctores y especialidades en un solo panel,
+          pensado para el día a día de una clínica dental. Menos llamadas perdidas, más sillones
+          ocupados.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn-primary" href="#demo">Solicitar demo</a>
+          <a class="btn-secondary" href="#funcionalidades">Ver funcionalidades</a>
+        </div>
+
+        <p class="hero__trust">
+          <mat-icon>check_circle</mat-icon>
+          Sin permanencia · Configuración en menos de 1 día
+        </p>
+      </div>
+
+      <div class="hero__preview" aria-hidden="true">
+        <div class="preview-card">
+          <div class="preview-card__dots">
+            <span></span><span></span><span></span>
+          </div>
+          <p class="preview-card__title">Agenda de hoy</p>
+
+          <div class="preview-row">
+            <span class="preview-row__avatar preview-row__avatar--0">LG</span>
+            <span class="preview-row__name">Laura Gómez</span>
+            <span class="preview-row__time">09:00</span>
+            <span class="status-dot status-dot--confirmed"></span>
+          </div>
+          <div class="preview-row">
+            <span class="preview-row__avatar preview-row__avatar--4">MR</span>
+            <span class="preview-row__name">Marcos Ruiz</span>
+            <span class="preview-row__time">09:30</span>
+            <span class="status-dot status-dot--confirmed"></span>
+          </div>
+          <div class="preview-row">
+            <span class="preview-row__avatar preview-row__avatar--1">AT</span>
+            <span class="preview-row__name">Ana Torres</span>
+            <span class="preview-row__time">10:00</span>
+            <span class="status-dot status-dot--pending"></span>
+          </div>
+          <div class="preview-row">
+            <span class="preview-row__avatar preview-row__avatar--3">JM</span>
+            <span class="preview-row__name">Javier Mora</span>
+            <span class="preview-row__time">10:30</span>
+            <span class="status-dot status-dot--confirmed"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- Diferenciador: radar de huecos ------------------------------------------------ -->
+    <section class="differentiator" id="diferenciador">
+     <div class="differentiator__inner">
+      <div class="differentiator__copy">
+        <span class="badge badge--dark"><mat-icon>bolt</mat-icon>Lo que nos diferencia</span>
+        <h2>Radar de huecos: tu agenda se rellena sola cuando alguien cancela</h2>
+        <p>
+          La mayoría de software de citas se queda en avisar de la cancelación. DentalSaaS va un
+          paso más allá: cuando no queda hueco libre, el paciente entra en una lista de espera
+          para ese doctor y fecha, lista para ofrecerse en cuanto se libera un sitio - sin que
+          recepción tenga que llamar uno por uno.
+        </p>
+
+        <ol class="flow-steps">
+          <li>
+            <span class="flow-steps__icon"><mat-icon>event_busy</mat-icon></span>
+            <div>
+              <p class="flow-steps__title">Un paciente cancela</p>
+              <p class="flow-steps__desc">El hueco queda libre al instante en la agenda del doctor.</p>
+            </div>
+          </li>
+          <li>
+            <span class="flow-steps__icon"><mat-icon>hourglass_top</mat-icon></span>
+            <div>
+              <p class="flow-steps__title">La lista de espera queda lista para avisar</p>
+              <p class="flow-steps__desc">
+                Los pacientes en espera para ese doctor y esa fecha están a un clic de ofrecerles el hueco.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="flow-steps__icon"><mat-icon>event_available</mat-icon></span>
+            <div>
+              <p class="flow-steps__title">El hueco se ocupa en minutos</p>
+              <p class="flow-steps__desc">Sin sillones vacíos, sin que tu equipo persiga pacientes por teléfono.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="differentiator__visual">
+        <img
+          class="visual-card"
+          src="images/recepcionista.png"
+          alt="Recepcionista de una clínica dental entregando un documento a una paciente en el mostrador"
+        />
+      </div>
+     </div>
+    </section>
+
+    <!-- ---- Funcionalidades ---------------------------------------------------------------- -->
+    <section class="features" id="funcionalidades">
+      <div class="features__header">
+        <h2>Todo lo que tu clínica necesita</h2>
+        <p>Un panel simple para gestionar el día a día de tu clínica, sin curva de aprendizaje.</p>
+      </div>
+
+      <div class="features__grid">
+        <div class="feature-card">
+          <span class="feature-card__icon"><mat-icon>calendar_today</mat-icon></span>
+          <p class="feature-card__title">Agenda inteligente</p>
+          <p class="feature-card__desc">
+            Gestiona citas, confirmaciones y cancelaciones en tiempo real, sin choques de horario.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-card__icon"><mat-icon>group</mat-icon></span>
+          <p class="feature-card__title">Gestión de pacientes</p>
+          <p class="feature-card__desc">
+            Historial, contacto y última visita de cada paciente, siempre a un clic de distancia.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-card__icon"><mat-icon>medical_services</mat-icon></span>
+          <p class="feature-card__title">Equipo y especialidades</p>
+          <p class="feature-card__desc">
+            Organiza doctores por especialidad y asigna pacientes según disponibilidad real.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-card__icon"><mat-icon>insights</mat-icon></span>
+          <p class="feature-card__title">Lista de espera automática</p>
+          <p class="feature-card__desc">
+            Cuando no hay hueco, el paciente queda registrado y listo para ofrecerle el primero que se libere.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- Historial clínico / odontograma -------------------------------------------------- -->
+    <section class="clinical" id="historial">
+      <div class="clinical__visual">
+        <img
+          class="visual-card"
+          src="images/dentista.png"
+          alt="Dentista revisando la boca de una paciente en el sillón de consulta"
+        />
+      </div>
+
+      <div class="clinical__copy">
+        <h2>Toda la información clínica, en el mismo lugar</h2>
+        <p>
+          Nada de papeles ni carpetas físicas. Cada odontólogo entra a la ficha del paciente y
+          tiene el contexto completo antes de empezar la consulta.
+        </p>
+
+        <ul class="check-list">
+          <li>
+            <mat-icon>check</mat-icon>
+            <div>
+              <p class="check-list__title">Historial clínico completo</p>
+              <p class="check-list__desc">Tratamientos, alergias y notas de cada visita, siempre a mano.</p>
+            </div>
+          </li>
+          <li>
+            <mat-icon>check</mat-icon>
+            <div>
+              <p class="check-list__title">Odontograma visual</p>
+              <p class="check-list__desc">Marca y consulta el estado de cada pieza dental sin salir de la ficha.</p>
+            </div>
+          </li>
+          <li>
+            <mat-icon>check</mat-icon>
+            <div>
+              <p class="check-list__title">Planes de tratamiento claros</p>
+              <p class="check-list__desc">El paciente entiende qué necesita y puede aceptarlo ahí mismo.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---- Precios ------------------------------------------------------------------------ -->
+    <section class="pricing" id="precios">
+      <div class="pricing__header">
+        <h2>Precios pensados para crecer contigo</h2>
+        <p>Elige el plan según el tamaño de tu clínica. Cambia de plan cuando lo necesites.</p>
+      </div>
+
+      <div class="pricing__grid">
+        @for (plan of pricingPlans; track plan.name) {
+          <div class="pricing-card" [class.pricing-card--featured]="plan.featured">
+            @if (plan.featured) {
+              <span class="pricing-card__badge">Más popular</span>
+            }
+
+            <p class="pricing-card__name">{{ plan.name }}</p>
+            <p class="pricing-card__tagline">{{ plan.tagline }}</p>
+
+            <p class="pricing-card__price">
+              {{ plan.price }}
+              @if (plan.priceSuffix) {
+                <span class="pricing-card__price-suffix">{{ plan.priceSuffix }}</span>
+              }
+            </p>
+
+            <ul class="pricing-card__features">
+              @for (feature of plan.features; track feature) {
+                <li>
+                  <mat-icon>check</mat-icon>
+                  <span>{{ feature }}</span>
+                </li>
+              }
+            </ul>
+
+            <a
+              class="pricing-card__cta"
+              [class.btn-primary]="plan.featured"
+              [class.btn-secondary]="!plan.featured"
+              href="#demo"
+            >
+              Solicitar demo
+            </a>
+          </div>
+        }
+      </div>
+
+      <p class="pricing__disclaimer">
+        Precios orientativos — contacta con nosotros para un presupuesto a medida.
+      </p>
+    </section>
+
+    <!-- ---- CTA + Solicitar demo ------------------------------------------------------------ -->
+    <section class="demo" id="demo">
+     <div class="demo__inner">
+      <div class="demo__copy">
+        <h2>¿Listo para ver DentalSaaS en acción?</h2>
+        <p>Solicita una demo gratuita y te mostramos cómo adaptarlo a tu clínica en menos de 20 minutos.</p>
+        <p class="demo__trust"><mat-icon>check_circle</mat-icon>Respuesta en menos de 24h</p>
+      </div>
+
+      <div class="demo__form-card">
+        @if (demoSubmitted()) {
+          <div class="demo__success">
+            <mat-icon>check_circle</mat-icon>
+            <p class="demo__success-title">¡Gracias!</p>
+            <p class="demo__success-desc">Hemos recibido tu solicitud. Nos pondremos en contacto contigo en menos de 24h.</p>
+          </div>
+        } @else {
+          <h3 class="demo__form-title">Solicitar demo</h3>
+
+          <form [formGroup]="demoForm" (ngSubmit)="submitDemoRequest()" novalidate>
+            <div class="field">
+              <label class="field__label" for="fullName">Nombre completo</label>
+              <input id="fullName" class="field__input" type="text" formControlName="fullName" placeholder="Tu nombre" />
+              @if (demoForm.controls.fullName.touched && demoForm.controls.fullName.invalid) {
+                <p class="field__error">El nombre es obligatorio.</p>
+              }
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="clinicName">Clínica</label>
+              <input id="clinicName" class="field__input" type="text" formControlName="clinicName" placeholder="Nombre de tu clínica" />
+              @if (demoForm.controls.clinicName.touched && demoForm.controls.clinicName.invalid) {
+                <p class="field__error">El nombre de la clínica es obligatorio.</p>
+              }
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="field__label" for="email">Email</label>
+                <input id="email" class="field__input" type="email" formControlName="email" placeholder="tu@clinica.com" />
+                @if (demoForm.controls.email.touched && demoForm.controls.email.invalid) {
+                  <p class="field__error">
+                    @if (demoForm.controls.email.hasError('required')) {
+                      El email es obligatorio.
+                    } @else {
+                      Introduce un email válido.
+                    }
+                  </p>
+                }
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="phone">Teléfono</label>
+                <input id="phone" class="field__input" type="tel" formControlName="phone" placeholder="+34 600 000 000" />
+              </div>
+            </div>
+
+            <label class="consent-field">
+              <input type="checkbox" formControlName="consentAccepted" />
+              <span>
+                Acepto que mis datos se usen para contactarme sobre la demo, según la
+                <a href="#" (click)="$event.preventDefault()">política de privacidad</a>.
+              </span>
+            </label>
+
+            @if (submitError()) {
+              <p class="field__error field__error--form" role="alert">{{ submitError() }}</p>
+            }
+
+            <button
+              class="btn-primary btn-primary--block"
+              type="submit"
+              [disabled]="demoForm.invalid || submitting()"
+            >
+              @if (submitting()) {
+                <mat-spinner diameter="18" strokeWidth="3" color="primary" />
+              } @else {
+                Enviar solicitud
+              }
+            </button>
+          </form>
+        }
+      </div>
+     </div>
+    </section>
+  </main>
+
+  <!-- ---- Footer --------------------------------------------------------------------------- -->
+  <footer class="footer">
+    <a class="brand" href="#top">
+      <span class="brand__icon"><mat-icon>local_hospital</mat-icon></span>
+      <span class="brand__name">DentalSaaS</span>
+    </a>
+    <p class="footer__copyright">© 2026 DentalSaaS. Todos los derechos reservados.</p>
+  </footer>
+</div>

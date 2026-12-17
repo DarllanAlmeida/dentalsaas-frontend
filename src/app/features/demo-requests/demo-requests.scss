@@ -1,0 +1,72 @@
+:host {
+  display: block;
+}
+
+.demo-requests {
+  max-width: 1100px;
+}
+
+.demo-requests__empty {
+  margin: 0;
+  padding: 32px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #eef0f8;
+  border-radius: 12px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+// ---- Table ---------------------------------------------------------------------------------------
+
+.demo-requests-table__wrapper {
+  background: #ffffff;
+  border: 1px solid #eef0f8;
+  border-radius: 12px;
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+.demo-requests-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 12px 18px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  th {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #64748b;
+    background: #f8f9fd;
+    border-bottom: 1px solid #eef0f8;
+  }
+
+  td {
+    font-size: 14px;
+    color: #0f172a;
+    border-bottom: 1px solid #eef0f8;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover td {
+    background: #f8f9fd;
+  }
+}
+
+.demo-requests-table__name {
+  font-weight: 600;
+}
+
+.demo-requests-table__muted {
+  color: #64748b;
+}

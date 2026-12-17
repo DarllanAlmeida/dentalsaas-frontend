@@ -1,0 +1,152 @@
+<div class="patients">
+  <div class="patients__toolbar">
+    <div class="search-field">
+      <mat-icon>search</mat-icon>
+      <input
+        type="text"
+        placeholder="Buscar paciente por nombre, teléfono o email"
+        [value]="searchTerm()"
+        (input)="onSearchChange($any($event.target).value)"
+      />
+    </div>
+
+    <button class="btn-primary" type="button" (click)="openCreateModal()">
+      <mat-icon>add</mat-icon>
+      Nuevo paciente
+    </button>
+  </div>
+
+  @if (loading()) {
+    <p class="patients__empty">Cargando pacientes...</p>
+  } @else if (filteredRows().length === 0) {
+    <p class="patients__empty">No se han encontrado pacientes.</p>
+  } @else {
+    <div class="patients-table__wrapper">
+      <table class="patients-table">
+        <thead>
+          <tr>
+            <th>Paciente</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Última visita</th>
+            <th>Doctor asignado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of pagedRows(); track row.id) {
+            <tr>
+              <td>
+                <div class="patient-cell">
+                  <span class="avatar" [class]="'avatar--' + row.avatarColor">{{ row.initials }}</span>
+                  <span class="patient-cell__name">{{ row.fullName }}</span>
+                </div>
+              </td>
+              <td>{{ row.phone }}</td>
+              <td class="patients-table__muted">{{ row.email }}</td>
+              <td>{{ row.lastVisit }}</td>
+              <td>{{ row.doctorName }}</td>
+              <td class="patients-table__actions">
+                <button class="row-menu" type="button" disabled aria-hidden="true">
+                  <mat-icon>more_horiz</mat-icon>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="patients__pagination">
+      <span class="patients__pagination-summary">
+        Mostrando {{ pagedRows().length }} de {{ filteredRows().length }} pacientes
+      </span>
+
+      <div class="pagination-controls">
+        <button
+          class="pagination-controls__arrow"
+          type="button"
+          [disabled]="currentPage() <= 1"
+          (click)="previousPage()"
+        >
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <span class="pagination-controls__page">{{ currentPage() }}</span>
+        <button
+          class="pagination-controls__arrow"
+          type="button"
+          [disabled]="currentPage() >= totalPages()"
+          (click)="nextPage()"
+        >
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+    </div>
+  }
+</div>
+
+@if (showCreateModal()) {
+  <div class="modal-backdrop" (click)="closeCreateModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <h2 class="modal-card__title">Nuevo paciente</h2>
+
+      <form [formGroup]="form" (ngSubmit)="submitCreate()" novalidate>
+        <div class="field">
+          <label class="field__label" for="name">Nombre</label>
+          <input id="name" class="field__input" type="text" formControlName="name" autocomplete="given-name" />
+          @if (form.controls.name.touched && form.controls.name.invalid) {
+            <p class="field__error">El nombre es obligatorio.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="lastName">Apellidos</label>
+          <input
+            id="lastName"
+            class="field__input"
+            type="text"
+            formControlName="lastName"
+            autocomplete="family-name"
+          />
+          @if (form.controls.lastName.touched && form.controls.lastName.invalid) {
+            <p class="field__error">Los apellidos son obligatorios.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="email">Email</label>
+          <input id="email" class="field__input" type="email" formControlName="email" autocomplete="email" />
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <p class="field__error">
+              @if (form.controls.email.hasError('required')) {
+                El email es obligatorio.
+              } @else {
+                Introduce un email válido.
+              }
+            </p>
+          }
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="phone">Teléfono</label>
+          <input id="phone" class="field__input" type="tel" formControlName="phone" autocomplete="tel" />
+        </div>
+
+        @if (createError()) {
+          <p class="modal-card__error" role="alert">{{ createError() }}</p>
+        }
+
+        <div class="modal-card__actions">
+          <button class="btn-secondary" type="button" (click)="closeCreateModal()">Cancelar</button>
+          <button class="btn-primary" type="submit" [disabled]="creating()">
+            @if (creating()) {
+              <mat-spinner diameter="18" strokeWidth="3" color="primary" />
+            } @else {
+              Crear paciente
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

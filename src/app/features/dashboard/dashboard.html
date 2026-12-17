@@ -1,39 +1,70 @@
 <div class="dashboard">
+  <div class="date-nav">
+    <button class="date-nav__arrow" type="button" (click)="goToPreviousDay()" aria-label="Día anterior">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+
+    <button class="date-nav__trigger" type="button" (click)="picker.open()">
+      <mat-icon>calendar_today</mat-icon>
+      <span>{{ selectedDateLabel() }}</span>
+    </button>
+
+    <input
+      class="date-nav__hidden-input"
+      [matDatepicker]="picker"
+      [value]="selectedDateAsDate()"
+      (dateChange)="onDatePicked($event.value)"
+      tabindex="-1"
+      aria-hidden="true"
+    />
+    <mat-datepicker #picker></mat-datepicker>
+
+    <button class="date-nav__arrow" type="button" (click)="goToNextDay()" aria-label="Día siguiente">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+
+    <button class="date-nav__today" type="button" (click)="goToToday()" [disabled]="isSelectedToday()">
+      Hoy
+    </button>
+  </div>
+
   <section class="stats-row">
     <div class="stat">
-      <p class="stat__value">{{ appointmentsToday() }}</p>
-      <p class="stat__label">Citas hoy</p>
+      <p class="stat__value">{{ appointmentsCount() }}</p>
+      <p class="stat__label">{{ isSelectedToday() ? 'Citas hoy' : 'Citas ese día' }}</p>
     </div>
 
     <div class="stat">
-      <p class="stat__value">{{ confirmedToday() }}</p>
+      <p class="stat__value">{{ confirmedCount() }}</p>
       <p class="stat__label">Confirmadas</p>
     </div>
 
     <div class="stat">
-      <p class="stat__value">{{ cancelledToday() }}</p>
+      <p class="stat__value">{{ cancelledCount() }}</p>
       <p class="stat__label">Canceladas</p>
     </div>
 
     <div class="stat">
       <p class="stat__value">{{ newPatientsToday() }}</p>
-      <p class="stat__label">Pacientes nuevos</p>
+      <p class="stat__label">Pacientes nuevos (hoy)</p>
     </div>
   </section>
 
   <section class="upcoming">
     <div class="upcoming__header">
-      <h2 class="upcoming__title">Próximas citas</h2>
-      <button class="btn-primary" type="button" disabled title="Próximamente">
+      <h2 class="upcoming__title">{{ isSelectedToday() ? 'Próximas citas' : 'Citas del día' }}</h2>
+      <a class="btn-primary" routerLink="/citas/nueva">
         <mat-icon>add</mat-icon>
         Nueva cita
-      </button>
+      </a>
     </div>
 
     @if (loading()) {
       <p class="upcoming__empty">Cargando agenda...</p>
-    } @else if (upcomingAppointments().length === 0) {
-      <p class="upcoming__empty">No hay más citas programadas para hoy.</p>
+    } @else if (appointmentsList().length === 0) {
+      <p class="upcoming__empty">
+        {{ isSelectedToday() ? 'No hay más citas programadas para hoy.' : 'No hay citas programadas ese día.' }}
+      </p>
     } @else {
       <div class="appointments-table__wrapper">
         <table class="appointments-table">
@@ -48,7 +79,7 @@
             </tr>
           </thead>
           <tbody>
-            @for (row of upcomingAppointments(); track row.id) {
+            @for (row of appointmentsList(); track row.id) {
               <tr>
                 <td class="appointments-table__time">{{ row.time }}</td>
                 <td>{{ row.patientName }}</td>

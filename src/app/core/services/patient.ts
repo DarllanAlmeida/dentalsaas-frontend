@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
-import { Patient } from '../models/patient.model';
+import { CreatePatientRequest, Patient } from '../models/patient.model';
 
 @Injectable({ providedIn: 'root' })
 export class PatientService {
@@ -11,5 +11,9 @@ export class PatientService {
 
   getAll(): Observable<Patient[]> {
     return this.http.get<Patient[]>(`${environment.apiBaseUrl}/api/patients`);
+  }
+
+  create(request: CreatePatientRequest): Observable<Patient> {
+    return this.http.post<Patient>(`${environment.apiBaseUrl}/api/patients`, request);
   }
 }

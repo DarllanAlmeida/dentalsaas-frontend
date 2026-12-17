@@ -1,9 +1,14 @@
 import { Routes } from '@angular/router';
 
+import { adminGuard } from './core/guards/admin-guard';
 import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'login' },
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () => import('./features/landing/landing').then((m) => m.Landing),
+  },
   {
     path: 'login',
     loadComponent: () => import('./features/auth/login/login').then((m) => m.Login),
@@ -20,30 +25,31 @@ export const routes: Routes = [
       },
       {
         path: 'pacientes',
-        loadComponent: () => import('./shared/coming-soon/coming-soon').then((m) => m.ComingSoon),
-        data: {
-          icon: 'group',
-          title: 'Pacientes',
-          description: 'El listado de pacientes llegará en la siguiente iteración.',
-        },
+        loadComponent: () => import('./features/patients/patients').then((m) => m.Patients),
+        data: { title: 'Pacientes' },
       },
       {
         path: 'doctores',
-        loadComponent: () => import('./shared/coming-soon/coming-soon').then((m) => m.ComingSoon),
-        data: {
-          icon: 'medical_services',
-          title: 'Doctores',
-          description: 'La gestión de doctores llegará en una próxima iteración.',
-        },
+        loadComponent: () => import('./features/doctors/doctors').then((m) => m.Doctors),
+        data: { title: 'Doctores' },
       },
       {
         path: 'especialidades',
-        loadComponent: () => import('./shared/coming-soon/coming-soon').then((m) => m.ComingSoon),
-        data: {
-          icon: 'local_hospital',
-          title: 'Especialidades',
-          description: 'La gestión de especialidades llegará en una próxima iteración.',
-        },
+        loadComponent: () => import('./features/specialties/specialties').then((m) => m.Specialties),
+        data: { title: 'Especialidades' },
+      },
+      {
+        path: 'citas/nueva',
+        loadComponent: () =>
+          import('./features/new-appointment/new-appointment').then((m) => m.NewAppointment),
+        data: { title: 'Nueva cita' },
+      },
+      {
+        path: 'solicitudes-demo',
+        canActivate: [adminGuard],
+        loadComponent: () =>
+          import('./features/demo-requests/demo-requests').then((m) => m.DemoRequests),
+        data: { title: 'Solicitudes de demo' },
       },
     ],
   },

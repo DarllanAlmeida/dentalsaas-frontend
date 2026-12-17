@@ -1,5 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 
 import { Appointment, AppointmentStatus } from '../../core/models/appointment.model';
@@ -8,6 +11,7 @@ import { Patient } from '../../core/models/patient.model';
 import { AppointmentService } from '../../core/services/appointment';
 import { DoctorService } from '../../core/services/doctor';
 import { PatientService } from '../../core/services/patient';
+import { addDaysIso, fromIsoDate, formatIsoDateLong, toIsoDate, todayIso } from '../../shared/date';
 
 interface UpcomingAppointmentRow {
   id: number;
@@ -27,7 +31,8 @@ const STATUS_LABELS: Record<AppointmentStatus, string> = {
 
 @Component({
   selector: 'app-dashboard',
-  imports: [MatIconModule],
+  imports: [MatIconModule, MatDatepickerModule, RouterLink],
+  providers: [provideNativeDateAdapter(), { provide: MAT_DATE_LOCALE, useValue: 'es-ES' }],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
@@ -37,53 +42,44 @@ export class Dashboard {
   private readonly doctorService = inject(DoctorService);
 
   readonly loading = signal(true);
-  readonly appointmentsToday = signal(0);
-  readonly confirmedToday = signal(0);
-  readonly cancelledToday = signal(0);
-  readonly newPatientsToday = signal(0);
-  readonly upcomingAppointments = signal<UpcomingAppointmentRow[]>([]);
 
-  constructor() {
-    forkJoin({
-      appointments: this.appointmentService.getAll(),
-      patients: this.patientService.getAll(),
-      doctors: this.doctorService.getAll(),
-    }).subscribe(({ appointments, patients, doctors }) => {
-      this.computeStats(appointments, patients);
-      this.computeUpcoming(appointments, patients, doctors);
-      this.loading.set(false);
-    });
-  }
+  private readonly appointments = signal<Appointment[]>([]);
+  private readonly patients = signal<Patient[]>([]);
+  private readonly doctors = signal<Doctor[]>([]);
 
-  statusLabel(status: AppointmentStatus): string {
-    return STATUS_LABELS[status];
-  }
+  readonly selectedDate = signal<string>(todayIso());
+  readonly isSelectedToday = computed(() => this.selectedDate() === todayIso());
+  readonly selectedDateLabel = computed(() => formatIsoDateLong(this.selectedDate()));
+  readonly selectedDateAsDate = computed(() => fromIsoDate(this.selectedDate()));
 
-  private computeStats(appointments: Appointment[], patients: Patient[]): void {
-    const todayAppointments = appointments.filter((appointment) => this.isToday(appointment.dateTime));
+  // "Pacientes nuevos" is deliberately always pinned to real today, not to the date being
+  // browsed: it's a patient-acquisition metric ("how many people registered today"), not part of
+  // the day's schedule - tying it to the selected date would show 0 for any future date and a
+  // stale, disconnected figure for past ones, which isn't useful either way.
+  readonly newPatientsToday = computed(
+    () => this.patients().filter((patient) => this.isSameIsoDate(patient.createdAt, todayIso())).length,
+  );
 
-    this.appointmentsToday.set(todayAppointments.length);
-    this.confirmedToday.set(
-      todayAppointments.filter((appointment) => appointment.status === 'CONFIRMED').length,
-    );
-    this.cancelledToday.set(
-      todayAppointments.filter((appointment) => appointment.status === 'CANCELLED').length,
-    );
-    this.newPatientsToday.set(patients.filter((patient) => this.isToday(patient.createdAt)).length);
-  }
+  private readonly appointmentsForSelectedDate = computed(() =>
+    this.appointments().filter((appointment) => appointment.dateTime.slice(0, 10) === this.selectedDate()),
+  );
 
-  private computeUpcoming(appointments: Appointment[], patients: Patient[], doctors: Doctor[]): void {
-    const patientsById = new Map(patients.map((patient) => [patient.id, patient]));
-    const doctorsById = new Map(doctors.map((doctor) => [doctor.id, doctor]));
+  readonly appointmentsCount = computed(() => this.appointmentsForSelectedDate().length);
+  readonly confirmedCount = computed(
+    () => this.appointmentsForSelectedDate().filter((appointment) => appointment.status === 'CONFIRMED').length,
+  );
+  readonly cancelledCount = computed(
+    () => this.appointmentsForSelectedDate().filter((appointment) => appointment.status === 'CANCELLED').length,
+  );
+
+  readonly appointmentsList = computed<UpcomingAppointmentRow[]>(() => {
+    const patientsById = new Map(this.patients().map((patient) => [patient.id, patient]));
+    const doctorsById = new Map(this.doctors().map((doctor) => [doctor.id, doctor]));
     const now = new Date();
+    const isToday = this.isSelectedToday();
 
-    const rows = appointments
-      .filter(
-        (appointment) =>
-          appointment.status !== 'CANCELLED' &&
-          this.isToday(appointment.dateTime) &&
-          new Date(appointment.dateTime) >= now,
-      )
+    return this.appointmentsForSelectedDate()
+      .filter((appointment) => appointment.status !== 'CANCELLED' && (!isToday || new Date(appointment.dateTime) >= now))
       .sort((a, b) => new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime())
       .slice(0, 8)
       .map((appointment) => {
@@ -102,17 +98,44 @@ export class Dashboard {
           status: appointment.status,
         };
       });
+  });
 
-    this.upcomingAppointments.set(rows);
+  constructor() {
+    forkJoin({
+      appointments: this.appointmentService.getAll(),
+      patients: this.patientService.getAll(),
+      doctors: this.doctorService.getAll(),
+    }).subscribe(({ appointments, patients, doctors }) => {
+      this.appointments.set(appointments);
+      this.patients.set(patients);
+      this.doctors.set(doctors);
+      this.loading.set(false);
+    });
   }
 
-  private isToday(isoDateTime: string): boolean {
-    const date = new Date(isoDateTime);
-    const now = new Date();
-    return (
-      date.getFullYear() === now.getFullYear() &&
-      date.getMonth() === now.getMonth() &&
-      date.getDate() === now.getDate()
-    );
+  statusLabel(status: AppointmentStatus): string {
+    return STATUS_LABELS[status];
+  }
+
+  goToToday(): void {
+    this.selectedDate.set(todayIso());
+  }
+
+  goToPreviousDay(): void {
+    this.selectedDate.update((date) => addDaysIso(date, -1));
+  }
+
+  goToNextDay(): void {
+    this.selectedDate.update((date) => addDaysIso(date, 1));
+  }
+
+  onDatePicked(date: Date | null): void {
+    if (date) {
+      this.selectedDate.set(toIsoDate(date));
+    }
+  }
+
+  private isSameIsoDate(isoDateTime: string, isoDate: string): boolean {
+    return isoDateTime.slice(0, 10) === isoDate;
   }
 }

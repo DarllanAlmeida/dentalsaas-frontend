@@ -8,3 +8,10 @@ export interface Appointment {
   reason: string;
   status: AppointmentStatus;
 }
+
+export interface CreateAppointmentRequest {
+  patientId: number;
+  doctorId: number;
+  dateTime: string;
+  reason: string;
+}
